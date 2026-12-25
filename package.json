@@ -1,0 +1,12 @@
+{
+  "name": "introduccion-a-javascript",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8092",
+    "test": "node --test pruebas/*.test.js && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0"
+  }
+}

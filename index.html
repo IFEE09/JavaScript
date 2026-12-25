@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Introducción a JavaScript</title>
+  <meta name="description" content="24 lecciones cortas de JavaScript en español. Cambia el código y ejecútalo en la misma página.">
+  <meta property="og:title" content="Introducción a JavaScript">
+  <meta property="og:description" content="24 lecciones cortas en español, con código que puedes cambiar y ejecutar.">
+  <meta property="og:image" content="https://ifee09.github.io/JavaScript/docs/captura-claro.png">
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <aside class="temario">
+    <a class="marca" href="./"><img src="assets/favicon.svg" alt="" width="36" height="36"> Introducción a JavaScript</a>
+    <label class="temario__celular">Lección <select id="selector"></select></label>
+    <nav aria-label="Lecciones"><ol id="lista"></ol></nav>
+  </aside>
+
+  <main>
+    <p class="avance" id="numero"></p>
+    <h1 id="titulo" tabindex="-1">Cargando…</h1>
+    <p class="explicacion" id="explicacion"></p>
+
+    <section class="panel" aria-label="Código">
+      <div class="panel__barra">
+        <label for="codigo">Código</label>
+        <button type="button" class="suave" id="restaurar" disabled>Restaurar</button>
+        <button type="button" id="ejecutar" title="Ctrl o ⌘ + Enter">Ejecutar</button>
+      </div>
+      <div class="editor">
+        <pre aria-hidden="true"><code id="colores"></code></pre>
+        <textarea id="codigo" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Resultado">
+      <div class="panel__barra"><h2>Resultado</h2></div>
+      <pre class="consola" id="consola" role="status"></pre>
+    </section>
+
+    <nav class="pasos" aria-label="Lección anterior y siguiente">
+      <a id="anterior"></a>
+      <a id="siguiente"></a>
+    </nav>
+    <noscript><p>Activa JavaScript para ejecutar las lecciones. El código está en la carpeta <a href="https://github.com/IFEE09/JavaScript/tree/main/lecciones">lecciones</a>.</p></noscript>
+  </main>
+</body>
+</html>
