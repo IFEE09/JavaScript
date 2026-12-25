@@ -3,9 +3,10 @@ import { expect, test } from '@playwright/test';
 import lecciones from '../lecciones/indice.js';
 
 const CON_AZAR = ['13-for', '14-while', '15-do-while'];
+const { FORCE_COLOR, ...SIN_COLOR } = process.env; // Playwright lo activa y Node agregaría códigos de color.
 const consola = (page) => page.locator('#consola');
 const escribir = async (page, codigo) => {
-  await page.getByLabel('Código', { exact: true }).fill(codigo);
+  await page.getByRole('textbox', { name: 'Código' }).fill(codigo);
   await page.getByRole('button', { name: 'Ejecutar' }).click();
 };
 
@@ -17,7 +18,7 @@ test('cada lección muestra en la página lo mismo que en Node', async ({ page }
     if (CON_AZAR.includes(archivo)) {
       await expect(consola(page)).toHaveText(/kg|llovía/);
     } else {
-      const enNode = execFileSync(process.execPath, [`lecciones/${archivo}.js`], { encoding: 'utf8' }).trimEnd();
+      const enNode = execFileSync(process.execPath, [`lecciones/${archivo}.js`], { encoding: 'utf8', env: SIN_COLOR }).trimEnd();
       await expect.poll(() => consola(page).textContent()).toBe(enNode);
     }
   }
@@ -53,7 +54,7 @@ test('se avanza con los enlaces y la dirección abre la lección', async ({ page
   await page.getByRole('link', { name: 'Siguiente: Clases' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Clases');
   await expect(page.locator('#siguiente')).toBeHidden();
-  if (isMobile) await page.getByLabel('Lección', { exact: true }).selectOption('19-map');
+  if (isMobile) await page.getByRole('combobox', { name: 'Lección' }).selectOption('19-map');
   else await page.getByRole('link', { name: 'Transformar arreglos' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Transformar arreglos');
 });
@@ -62,4 +63,16 @@ test('una dirección desconocida abre la primera lección y la página cabe a lo
   await page.goto('#no-existe');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Variables');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test('el código de color queda justo debajo del texto que se edita', async ({ page }) => {
+  await page.goto('#08-parametros');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Parámetros/);
+  const letra = (selector) => page.locator(selector).evaluate((elemento) => {
+    const { fontFamily, fontSize, lineHeight, letterSpacing } = getComputedStyle(elemento);
+    return { fontFamily, fontSize, lineHeight, letterSpacing };
+  });
+  expect(await letra('#colores')).toEqual(await letra('#codigo'));
+  const alto = (selector) => page.locator(selector).evaluate((elemento) => elemento.getBoundingClientRect().height);
+  expect(Math.abs(await alto('.editor pre') - await alto('#codigo'))).toBeLessThan(2);
 });

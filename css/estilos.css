@@ -83,6 +83,7 @@ button.suave:disabled { visibility: hidden; }
 .editor > * { grid-area: 1 / 1; min-width: 100%; margin: 0; padding: 20px; border: 0; }
 .editor pre, .editor textarea, .consola { font: 15px/1.65 var(--mono); tab-size: 2; }
 .editor pre { width: max-content; }
+.editor code { font: inherit; } /* Misma letra que el <textarea>, o el cursor se desfasa. */
 .editor textarea { width: 100%; resize: none; overflow: hidden; background: none; color: transparent; caret-color: var(--tinta); }
 .editor textarea:focus-visible { outline-offset: -3px; }
 .comentario { color: var(--comentario); }
